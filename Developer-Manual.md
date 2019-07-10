@@ -65,7 +65,7 @@ With respect to the server process (see Figure 2.b), when the server receives th
 
 The format of the response in JSON from the server is the next:
 
-{
+    {
     "nodes": [
 	        {
             "key": string, 
@@ -82,7 +82,7 @@ The format of the response in JSON from the server is the next:
             "group": string
         }
     ]
-}
+   }
 
 Where:
 * nodes is an array of elements composed of:
