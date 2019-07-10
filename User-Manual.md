@@ -8,3 +8,5 @@ The system is based on two screens, the Home Screen and the Diagram Screen. The 
 
 The Home Screen of LiveSankey is where the user can configure and generate the Sankey diagram according to the data loaded during the initialization process. 
 
+![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/HomeScreen.png?raw=true)
+
