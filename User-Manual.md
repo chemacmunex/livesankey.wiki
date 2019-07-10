@@ -62,5 +62,43 @@ Figure 4 shows the result of removing only the filter “Permanent” of the San
 
 ![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/Diagram4.png?raw=true)
 
+## Drag & Drop over nodes
 
+This functionality allows moving vertically the nodes of the diagram with the aim of reorganizing the nodes according to the user’s criteria. 
 
+![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/Diagram4.png?raw=true)
+
+For instance, Figure 5 shows how the nodes “Master” and “Permanent” of the Sankey diagram shown in Figure 4 have been moved to the top of the diagram to better differentiate them and their links.
+
+To do this, the user should use the drag and drop method by clicking in the node without releasing the left button of the mouse and drag it until the node is located in the desired location and then released the left button.
+
+## Information about the number of instance of a node or a link
+
+This functionality allows users to see how many instances belong to a node or a link.
+To do this, the user only needs to move the cursor over the node or the link and a small pop-up message will appear with this information.
+
+It should be noted that the number of instances shown will be calculated according to the filters applied. Figure 6 shows how the link “Master -> Permanent” is composed of 305 instances but, since the filter “Women” is applied, this number corresponds to the instances with value “Women” in that link.
+
+![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/Diagram5.png?raw=true)
+
+## Zoom
+
+This functionality allows users to zoom in to or out of the Sankey diagram. This functionality is particularly useful when the Sankey diagram is composed of numerous levels with several values belonging to each one.
+
+To use this functionality the user should move the mouse wheel forwards (zoom in) or backwards (zoom out). The zoom in functionality takes the position of the cursor as the origin of this operation. However, the zoom out functionality takes the center of the diagram as the origin of this operation to facilitate that the whole diagram is shown without needing that the user has to do any other action to relocate the diagram. 
+
+Figure 7 shows the result of zooming in to the area near to the node “Master” of the Sankey diagram shown in Figure 5.
+
+![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/Diagram6.png?raw=true)
+
+## Drag & Drop over the diagram
+
+This functionality allows users to move the whole diagram. 
+
+![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/Diagram7.png?raw=true)
+
+Thus, it complements the previous one when the zoom in functionality is being applied.
+
+To do this, the user should use the drag and drop method by clicking in any part of the diagram (except a node) without releasing the left button of the mouse and drag it until the diagram is located in the desired location and then released the left button.
+
+Figure 8 shows the result of moving the diagram with the zoom in functionality applied (shown in Figure 7) to see its bottom left part.
