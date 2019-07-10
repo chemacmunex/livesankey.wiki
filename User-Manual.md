@@ -8,7 +8,9 @@ The system is based on two screens, the Home Screen and the Diagram Screen. The 
 
 The Home Screen of LiveSankey is where the user can configure and generate the Sankey diagram according to the data loaded during the initialization process. 
 
-![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/HomeScreen.png?raw=true)
+| ![Figure 1](https://github.com/chemacmunex/livesankey/blob/master/docs/images/HomeScreen.png?raw=true) | 
+|:--:| 
+| *Figure 1. Home Screen of LiveSankey and its different sections* |
 
 This screen is composed of five sections as shown in Figure 1 with each section numbered:
 
@@ -39,7 +41,9 @@ This button allows users to hide or show the Home Screen.
 
 The Diagram Screen of LiveSankey is where the Sankey diagram is shown after its generation. As an example, Figure 2 shows the Sankey diagram generated using the configuration shown in Figure 1.
 
-![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/Diagram1.png?raw=true)
+| ![Figure 2](https://github.com/chemacmunex/livesankey/blob/master/docs/images/Diagram1.png?raw=true) | 
+|:--:| 
+| *Figure 2. Diagram Screen of the Sankey diagram with the configuration shown in Figure 1* |
 
 The Diagram Screen provides a set of functionalities that allow to interact and enhance the Sankey diagram. These functionalities are described in the next subsections.
 
@@ -53,20 +57,26 @@ Some considerations about this functionality:
 
 Figure 3 shows the result of applying the filters “Women” and “Permanent” to the same Sankey diagram displayed in Figure 2. It can be observed how these nodes, and the links related to them, appear highlighted while the rest of the nodes and links appear attenuated. Besides, Figure 3 also shows how the filters that are being currently applied appear on the top left part of the diagram.
 
-![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/Diagram2.png?raw=true)
+| ![Figure 3](https://github.com/chemacmunex/livesankey/blob/master/docs/images/Diagram2.png?raw=true) | 
+|:--:| 
+| *Figure 3. Sankey diagram with “Women” and “Permanent” filters applied* |
 
 Once one or more filters have been applied, the user has 3 different ways of removing them. First of all, the user could remove all the filters at once by clicking on the “Remove Filters” button located on the top right part of the Diagram. 
 However, if the user does not want to remove all the applied filters, it is possible to remove the filters one by one either doing a double-click again on the node or simply clicking on the button with the name of the node that appears in the Applied Filters section on the top left part of the diagram. 
 
 Figure 4 shows the result of removing only the filter “Permanent” of the Sankey Diagram shown in Figure 3.  It can be observed how the node “Women” and all the links related to it appear highlighted while the node “Men” and all the links related to it are attenuated. 
 
-![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/Diagram4.png?raw=true)
+| ![Figure 4](https://github.com/chemacmunex/livesankey/blob/master/docs/images/Diagram4.png?raw=true) | 
+|:--:| 
+| *Figure 4. Sankey diagram after removing the  filter “Permanent” but with the filter “Women” still applied* |
 
 ## Drag & Drop over nodes
 
 This functionality allows moving vertically the nodes of the diagram with the aim of reorganizing the nodes according to the user’s criteria. 
 
-![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/Diagram4.png?raw=true)
+| ![Figure 5](https://github.com/chemacmunex/livesankey/blob/master/docs/images/Diagram4.png?raw=true) | 
+|:--:| 
+| *Figure 5. Sankey diagram after moving the nodes “Master” and “Permanent” to the top of the diagram* |
 
 For instance, Figure 5 shows how the nodes “Master” and “Permanent” of the Sankey diagram shown in Figure 4 have been moved to the top of the diagram to better differentiate them and their links.
 
@@ -79,7 +89,9 @@ To do this, the user only needs to move the cursor over the node or the link and
 
 It should be noted that the number of instances shown will be calculated according to the filters applied. Figure 6 shows how the link “Master -> Permanent” is composed of 305 instances but, since the filter “Women” is applied, this number corresponds to the instances with value “Women” in that link.
 
-![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/Diagram5.png?raw=true)
+| ![Figure 6](https://github.com/chemacmunex/livesankey/blob/master/docs/images/Diagram5.png?raw=true) | 
+|:--:| 
+| *Figure 6. Sankey diagram showing that the link “Master - Permanent” with the filter “Women” is composed of 305 instances* |
 
 ## Zoom
 
@@ -89,13 +101,17 @@ To use this functionality the user should move the mouse wheel forwards (zoom in
 
 Figure 7 shows the result of zooming in to the area near to the node “Master” of the Sankey diagram shown in Figure 5.
 
-![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/Diagram6.png?raw=true)
+| ![Figure 7](https://github.com/chemacmunex/livesankey/blob/master/docs/images/Diagram6.png?raw=true) | 
+|:--:| 
+| *Figure 7. Sankey diagram with the zoom in functionality applied near to the node ”Master”*  |
 
 ## Drag & Drop over the diagram
 
 This functionality allows users to move the whole diagram. 
 
-![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/Diagram7.png?raw=true)
+| ![Figure 8](https://github.com/chemacmunex/livesankey/blob/master/docs/images/Diagram7.png?raw=true) | 
+|:--:| 
+| *Figure 8. Sankey diagram with the zoom in functionality applied and the diagram moved to see its bottom left part*  |
 
 Thus, it complements the previous one when the zoom in functionality is being applied.
 
