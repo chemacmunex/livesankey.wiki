@@ -65,7 +65,7 @@ With respect to the server process (see Figure 2.b), when the server receives th
 
 The format of the response in JSON from the server is the next:
 
-	{
+{
     "nodes": [
 	        {
             "key": string, 
@@ -83,5 +83,76 @@ The format of the response in JSON from the server is the next:
         }
     ]
 }
+
+Where:
+* nodes is an array of elements composed of:
+* * key: unique id of a node.
+* * name: visual node name.
+* * group: it is used to display with the same color related nodes and links.
+* * position: It is used to place the columns in the diagram starting with 0 (left) and increasing by each column located on the right.
+
+* links is an array of elements composed of:
+* * source: number that indicates the position of the source node in the “nodes” array.
+* * group: it is used to display with the same color related nodes and links.
+* * target: number that indicates the position of the target node in the “nodes” array.
+* * value: number that indicates the weight of the link (if it is wider or narrower).
+
+Figure 3 shows an example of a JSON response format and Figure 4 shows the Sankey diagram generated using such a response. 
+
+![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/SampleJSON1.png?raw=true)
+
+![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/DevDiagram1.png?raw=true)
+
+# Annex II: changes applied to the NetworkD3 library
+
+Initially, the NetworkD3 library was used to visualize Sankey diagrams using RStudio because it is installed together with the package that has the same name (NetworkD3). This library is implemented with JavaScript and has been exported to be directly used by the web browser.
+
+We have applied to this library a set of changes that now provide the functionalities “Filters”, “Drag & Drop over nodes”, “Information about the number of instances of a node or a link”, “Zoom” and “Drag & Drop over the diagram”  that are explained in the next subsections. 
+
+## Filter
+
+Goal: it allows users to highlight a node and the links related to it as well as decrease the intensity of the colours of the rest of the nodes of the same data level (and their links). 
+
+Concretely, this functionality is added to the sankeyNetwork file to draw two overlapped Sankey diagrams (instead of the original version that only draws one). So, when a user double clicks on a node, a new HTTP.POST request is sent to the server with the information of such node. Then, when the browser receives the response containing the nodes and links affected by the filter, it draws a new diagram over the original diagram, keeping both of them but with the colors of the original showing less opacity to produce the filter effect.
+
+The overlapped nodes are located in a way that only one can be seen. If the user moves vertically a node, the coordinates are replicated in the mirror node which is moved according to them, keeping the effect that simulates that there is only one node.
+
+Figure 5 shows the same Sankey diagram shown in Figure 4 but filtered by “Women” and “Temporary” nodes.
+
+![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/DevDiagram2.png?raw=true)
+
+## Zoom
+
+Goal: it allows users to zoom in to or out of the Sankey diagram. This functionality is particularly useful when the Sankey diagram is composed of numerous levels with several values belonging to each one.
+
+Concretely, this functionality is added to the sankeyNetwork file to allow zooming taking the coordinates of the cursor as origin. To do this, the event “wheel” is captured to avoid the interference of the “double-click” and the “click”event. In case of moving forwards the mouse wheel (zoom in), this functionality takes the original position and stores the transformation of the diagram in the zoomstate variable. In case of moving backwards the mouse wheel(zoom out), the functionality ignores the coordinates of the event and also stores the transformation of the diagram in the zoomstate variable. In both cases the zoomstate variable is checked to be sure that the diagram is not out of the limits.
+
+Figure 6 shows the same Sankey diagram shown in Figure 4 but with a zoom in applied around the top right corner.
+
+![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/DevDiagram3.png?raw=true)
+
+## Drag & Drop
+
+Goal: it allows users to move the whole diagram when the zoom in functionality is being applied.
+Concretely, this functionality is added to the sankeyNetwork file. To do this, the event “mousedown” is captured and, to avoid the interference with the “click”event, it waits until the “mousemove” event is launched. Then, the coordinates of the event are used to compute the transformation of the diagram and this transformation is stored in the “zoomstate” variable.
+
+Figure 7 shows the same Sankey diagram shown in Figure 6 but moved to the bottom left corner. 
+
+![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/DevDiagram4.png?raw=true)
+
+## Limits of the diagram
+
+The previous modifications also includes some restrictions in order to protect the diagram from unwanted interactions:
+* Both Zoom and Drag & Drop do not allow that the diagram is moved away from the center of the screen more than eighty percent of the initial size. This avoids that the focus of the diagram is lost on the screen. 
+* The maximum level of zoom in is restricted to 3 times.
+
+# Annex III: how the data_model.json works
+
+The data_model.json file is read by the server during the application startup and it should contain the data model that LiveSankey has to draw. Note that thanks to this file, LiveSankey tool is generic so that it is able to generate the diagram independently of the input data. So, a well-formed data_model.json file is key to ensure that LiveSankey works properly. Obviously, the generation of this file depends on the particular application case so that the generation of this file is not covered here. However, this annex explains the structure that this file should follow. In addition, for the sake of understandability, a simple example is used. This example assumes that we have a database storing a group of students (see Table 1)  and the studies they have completed (see Table 2). 
+
+| student_id    | gender        | city_of_family_home  |
+| ------------- | ------------- |----------------------
+| 1             | Male          | New York
+| 2             | Female        | Baltimore
 
 
