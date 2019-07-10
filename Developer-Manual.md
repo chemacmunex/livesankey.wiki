@@ -216,8 +216,8 @@ Table 3 shows this table (studies_pos) for our example. If we add the name of th
 | Intermediate Level Vocational Education and Training cycles  | 0               | 
 | Higher Level Vocational Education and Training cycles        | 3               | 
 
+![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/SampleJSON4.png?raw=true)
 
-
-
+![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/DevDiagram6.png?raw=true)
 
 
