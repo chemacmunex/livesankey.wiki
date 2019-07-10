@@ -6,34 +6,34 @@ The application is built by using a 3-layer architecture that is represented in 
 
 Next, the main components that are involved in the architecture are described:
 * The Data layer is based on the following assumptions:
-* * The data is stored in a PostgreSQL database hosted in the server.
-* * The json file called “Data model” will contain the information from the database that the user wishes to visualize using LiveSankey. This file is also located in the server
+  * The data is stored in a PostgreSQL database hosted in the server.
+  * The json file called “Data model” will contain the information from the database that the user wishes to visualize using LiveSankey. This file is also located in the server
 
 * The Business layer is composed of:
-* * A web server developed using the Python library called CherryPy hosted in the server.
-* * The “Dynamic query construction” component  developed with Python is hosted in the server. It receives the data from the Web Service and composes the query to be executed against the Database.
-* * The “Nodes & Link generation” component developed with Python is hosted in the server. It receives the result from the query executed against the database, transforms the data to the format required and sends them to the “Sankey diagram creation” component.
-* * The “Sankey diagram creation” component is developed with a modified version of NetworkD3 and hosted in the client (web browser). It receives the data from the “Nodes & Link generation” component and generates the diagram that is dynamically managed later by the “Dynamic Sankey diagram” component. 
+  * A web server developed using the Python library called CherryPy hosted in the server.
+  * The “Dynamic query construction” component  developed with Python is hosted in the server. It receives the data from the Web Service and composes the query to be executed against the Database.
+  * The “Nodes & Link generation” component developed with Python is hosted in the server. It receives the result from the query executed against the database, transforms the data to the format required and sends them to the “Sankey diagram creation” component.
+  * The “Sankey diagram creation” component is developed with a modified version of NetworkD3 and hosted in the client (web browser). It receives the data from the “Nodes & Link generation” component and generates the diagram that is dynamically managed later by the “Dynamic Sankey diagram” component. 
 
 * Presentation layer: 
-* * The “Column selection form” component is developed with JavaScript and hosted in the client (web browser). It sends the data selected to the server
-* * The “Dynamic Sankey diagram” component developed with JavaScript and hosted in the client (web browser) receives the Sankey diagram from the “Sankey diagram creation” component and allows users to dynamically interact with it.
+  * The “Column selection form” component is developed with JavaScript and hosted in the client (web browser). It sends the data selected to the server
+  * The “Dynamic Sankey diagram” component developed with JavaScript and hosted in the client (web browser) receives the Sankey diagram from the “Sankey diagram creation” component and allows users to dynamically interact with it.
 
 # Code files
 The application is composed of the next files:
 * At server side:
-* * start_server.py: Main script that allows starting the web server.
-* * sankey.py: It is responsible for processing the data that is sent to the client to generate the sankey diagram.
-* * data_model.json: it should contain the data model that LiveSankey has to depict.
+  * start_server.py: Main script that allows starting the web server.
+  * sankey.py: It is responsible for processing the data that is sent to the client to generate the sankey diagram.
+  * data_model.json: it should contain the data model that LiveSankey has to depict.
 
 * At client side:
-* * sankey_filter.js: It manages the user interface and also sends the HTTP requests to the server.
-* * NetworkD3: D3 is a JavaScript library for creating interactive network graphs. It is needed to draw the customized Sankey diagram. The original library has been modified to enhance its functionality and behavior. It is composed of the next files:
-* * * htmlwidgets.js -> Initializes the functionality. The main function that is used is staticRender(nodes, links) (see Figure 2.a) that boots up the process of generation of the Sankey diagram. Not modified.
-* * * sankeyNetwork.js -> Most of the modifications have been performed in this file. Its main function is renderValue(). The details of the modifications are described in Anexe II: changes done in the NetworkD3 library.
-* * * sankey.js -> It converts the json response in JavaScript objects that are, in this way, easily handled by sankeyNetwork.js. It has been slightly modified to allow users to define the horizontal location of nodes through data model.json
-* * D3.js -> It is a JavaScript library for visualizing data with HTML, SVG, and CSS. It has not been modified.
-* * jQuery.js -> It is a well-known JavaScript framework that simplifies the codification of the different functions implemented in the LiveSankey application.
+  * sankey_filter.js: It manages the user interface and also sends the HTTP requests to the server.
+  * NetworkD3: D3 is a JavaScript library for creating interactive network graphs. It is needed to draw the customized Sankey diagram. The original library has been modified to enhance its functionality and behavior. It is composed of the next files:
+    * htmlwidgets.js -> Initializes the functionality. The main function that is used is staticRender(nodes, links) (see Figure 2.a) that boots up the process of generation of the Sankey diagram. Not modified.
+    * sankeyNetwork.js -> Most of the modifications have been performed in this file. Its main function is renderValue(). The details of the modifications are described in Anexe II: changes done in the NetworkD3 library.
+    * sankey.js -> It converts the json response in JavaScript objects that are, in this way, easily handled by sankeyNetwork.js. It has been slightly modified to allow users to define the horizontal location of nodes through data model.json
+  * D3.js -> It is a JavaScript library for visualizing data with HTML, SVG, and CSS. It has not been modified.
+  * jQuery.js -> It is a well-known JavaScript framework that simplifies the codification of the different functions implemented in the LiveSankey application.
 
 # Description of the LiveSankey diagram generation process
 
