@@ -54,10 +54,10 @@ Optionally, as aforementioned, the user could do a double click on a node to fil
 With respect to the server process (see Figure 2.b), when the server receives the request, it invokes the function get_data(columns_selected, nodes_filtered) located in the sankey.py file. The goal is getting the array of nodes and links in order to deliver them in a unified JSON format to the client. This process is divided into two main functions:
 1. _get_data_dic(columns_selected, nodes_filtered). It obtains from the database the data related to the values in the columns_selected parameter to create a dictionary (data_dic). Internally, the function get_query_result(tablename, colnames, nodes_filtered) could communicate one or more times with the database depending on the data model and the data selected by the user. In case of receiving a value different from null in the nodes_filtered parameter, this function uses the  get_filtering_query(nodes_filtered) function to obtain a subquery (sql_subquery) that complements the main query used by the execute(sql_query) function in order to get the filtered data (filtered_data). 
 1. _get_json_nodes_and_links(data_dic, columns_selected, key_limit). It uses the previously created dictionary (data_dic) to generate the nodes and link in JSON format (json_nodes, json_links) that will be sent to the client. This function is divided into 4 subfunctions:
-1. 1. 2.1 get_nodes(data_dic, columns_selected): this function establishes the right order of the nodes based on the table defined by "display_positions_tablename" in data_model.json.
-1. 1. 2.2 get_links_matrix(data_dic, node_pos_dic, columns_selected): it provides the matrix (links_matrix) that defines the links. Each row identifies a source node, each column identifies a target node and the value indicates the number of instances that will be represented by the link.
-1. 1. 2.3 filter_nodes_n_links(nodes_pos_dic, links_matrix, key_limit): it deletes the nodes and links that are below the minimum limit of instances indicated by the key_limit parameter.
-1. 1. 2.4 update_nodes_n_links(nodes_pos_dic, nodes_filtered, links_filtered): it updates the index of each node and each link related to it, deleting the possible gaps produced by the execution of the previous sub function (filter_nodes_n_links(nodes_pos_dic, links_matrix, key_limit)).
+   1. 2.1 get_nodes(data_dic, columns_selected): this function establishes the right order of the nodes based on the table defined by "display_positions_tablename" in data_model.json.
+   1. 2.2 get_links_matrix(data_dic, node_pos_dic, columns_selected): it provides the matrix (links_matrix) that defines the links. Each row identifies a source node, each column identifies a target node and the value indicates the number of instances that will be represented by the link.
+   1. 2.3 filter_nodes_n_links(nodes_pos_dic, links_matrix, key_limit): it deletes the nodes and links that are below the minimum limit of instances indicated by the key_limit parameter.
+   1. 2.4 update_nodes_n_links(nodes_pos_dic, nodes_filtered, links_filtered): it updates the index of each node and each link related to it, deleting the possible gaps produced by the execution of the previous sub function (filter_nodes_n_links(nodes_pos_dic, links_matrix, key_limit)).
 
 ![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/Process2.png?raw=true)
 
@@ -86,16 +86,16 @@ The format of the response in JSON from the server is the next:
 
 Where:
 * nodes is an array of elements composed of:
-* * key: unique id of a node.
-* * name: visual node name.
-* * group: it is used to display with the same color related nodes and links.
-* * position: It is used to place the columns in the diagram starting with 0 (left) and increasing by each column located on the right.
+  * key: unique id of a node.
+  * name: visual node name.
+  * group: it is used to display with the same color related nodes and links.
+  * position: It is used to place the columns in the diagram starting with 0 (left) and increasing by each column located on the right.
 
 * links is an array of elements composed of:
-* * source: number that indicates the position of the source node in the “nodes” array.
-* * group: it is used to display with the same color related nodes and links.
-* * target: number that indicates the position of the target node in the “nodes” array.
-* * value: number that indicates the weight of the link (if it is wider or narrower).
+  * source: number that indicates the position of the source node in the “nodes” array.
+  * group: it is used to display with the same color related nodes and links.
+  * target: number that indicates the position of the target node in the “nodes” array.
+  * value: number that indicates the weight of the link (if it is wider or narrower).
 
 Figure 3 shows an example of a JSON response format and Figure 4 shows the Sankey diagram generated using such a response. 
 
@@ -177,8 +177,8 @@ Both of them share some attributes:
 
 These attributes are exclusive to monovalued:
 * values_colname: it is an array of objects where each one represents a different column of the table. Each object is composed of:
-* * colname: name of the column in the table. So, one possible value would be “city_of_family_home” in our example.
-* * display_name: name to display in the diagram for that column. So, one possible value would be “City of family home” in our example.
+  * colname: name of the column in the table. So, one possible value would be “city_of_family_home” in our example.
+  * display_name: name to display in the diagram for that column. So, one possible value would be “City of family home” in our example.
 
 These attributes are exclusive to multivalued:
 * values_colname: name of the column in the table.  So, “study” would be the value in our example.
