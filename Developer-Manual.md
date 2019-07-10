@@ -6,8 +6,8 @@ The application is built by using a 3-layer architecture that is represented in 
 
 Next, the main components that are involved in the architecture are described:
 * The Data layer is based on the following assumptions:
-* * The data is stored in a PostgreSQL database hosted in the server.
-* * The json file called “Data model” will contain the information from the database that the user wishes to visualize using LiveSankey. This file is also located in the server
+ * The data is stored in a PostgreSQL database hosted in the server.
+ * The json file called “Data model” will contain the information from the database that the user wishes to visualize using LiveSankey. This file is also located in the server
 
 * The Business layer is composed of:
 * * A web server developed using the Python library called CherryPy hosted in the server.
