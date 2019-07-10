@@ -66,7 +66,7 @@ With respect to the server process (see Figure 2.b), when the server receives th
 The format of the response in JSON from the server is the next:
 
 `{`
-    `"nodes": [`
+   `"nodes": [`
 	        `{`
             `"key": string, `
 	            `"name": string, `
