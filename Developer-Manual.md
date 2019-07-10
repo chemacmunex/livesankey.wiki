@@ -202,11 +202,19 @@ However, we have added a feature to LiveSankey that allows improving the Sankey 
 
 Table 3 shows this table (studies_pos) for our example. If we add the name of this table to the attribute “display_positions_tablename” (see Figure 11 with the new data_model.json), LiveSankey would now draw the Sankey diagram shown in Figure 12. It can be observed that this new diagram is much more clear than the original one shown in Figure 10.
 
-| field_value                              | field_position  |
-| ---------------------------------------- | --------------- |
-| _No Register (Pre-University studies)    | 0               | 
-| Higher Studies in Drama Arts             | 3               | 
-| Intermediate Studies in Art and Design   | 1               |
+| field_value                                                  | field_position  |
+| ------------------------------------------------------------ | --------------- |
+| _No Register (Pre-University studies)                        | 0               | 
+| Higher Studies in Drama Arts                                 | 3               | 
+| Intermediate Studies in Art and Design                       | 1               |
+| Higher Studies in Art and Design                             | 0               | 
+| Post-Compulsory Secondary Education                          | 3               | 
+| Compulsory Secondary Education                               | 1               |
+| Intermediate Studies in Sport                                | 0               | 
+| Higher Studies in Design                                     | 3               | 
+| Compulsory Vocational Modules                                | 1               |
+| Intermediate Level Vocational Education and Training cycles  | 0               | 
+| Higher Level Vocational Education and Training cycles        | 3               | 
 
 
 
