@@ -152,7 +152,64 @@ The data_model.json file is read by the server during the application startup an
 
 | student_id    | gender        | city_of_family_home  |
 | ------------- | ------------- |----------------------
-| 1             | Male          | New York
-| 2             | Female        | Baltimore
+| 1             | Male          | New York             |
+| 2             | Female        | Baltimore            |
+
+
+| student_id    | study                                 | year            |
+| ------------- | ------------------------------------- |------------------
+| 2             | Compulsory Secondary Education        | New York        |
+| 2             | Post-Compulsory Secondary Education   | Baltimore       |
+
+The structure that must follow the data_model.json file is shown in Figure 8.
+
+![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/SampleJSON2.png?raw=true)
+
+It can be seen that the file is divided into two main items, “monovalued” and “multivalued”. 
+
+They are two arrays that contain a set of objects that represent tables from a database and their main difference is the type of table they represent:
+* monovalued: the tables represented by this array should be the ones where each row belongs only to a unique instance. So, students table would be an element of this array in our example.
+* multivalued: the tables represented by this array should be those where the same instance could appear in several rows. So, studies table would be an element of this array in our example.
+
+Both of them share some attributes:
+* tablename: name of the table. So, “student” and “studies” would be the possible values in our example.
+* key_colname: name of the column that contains the identifier of the instances in the table specified in “tablename”. So, “student_id” would be the value in our example.
+
+These attributes are exclusive to monovalued:
+* values_colname: it is an array of objects where each one represents a different column of the table. Each object is composed of:
+* * colname: name of the column in the table. So, one possible value would be “city_of_family_home” in our example.
+* * display_name: name to display in the diagram for that column. So, one possible value would be “City of family home” in our example.
+
+These attributes are exclusive to multivalued:
+* values_colname: name of the column in the table.  So, “study” would be the value in our example.
+* display_name: name to display in the diagram for that column. So, “Studies” would be one possible value in our example.
+* sortby_colname: it is an optional attribute. It could contain the name of the column by which to sort the rows if there could be multiple instances. So, “year” could be the value in our example. 
+* display_positions_tablename: it is an optional attribute. It could contain the name of the table in the database where it is specified in which position of the Sankey diagram should be represented the different values of the column indicated in "values_colnames". (In the subsection 1 of this Annex this attribute is deeply explained).
+
+Figure 9 shows the data_model.json file of our example.
+
+![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/SampleJSON3.png?raw=true)
+
+## About the optional attribute “display_positions_tablename attribute”
+
+If we use the data_model.json shown in Figure 9, the Sankey diagram that is generated is shown in Figure 10. It can be observed in this example how the diagram is not as clear as would be desirable. Probably, before seeing the diagram, many people could think that, since some studies must be finished before completing another ones, the Sankey diagram would be able to take this into account. In the current state of our example, this is not implemented by default. 
+
+![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/DevDiagram5.png?raw=true)
+
+However, we have added a feature to LiveSankey that allows improving the Sankey Diagrams when we have this kind of precedence rules with some possible values of the same column of our data model. To use this feature we need an extra table (whose name is the one that should be included in the optional attribute “display_positions_tablename” ) that should have two columns:
+* field_value: it should contain each possible value of the column of the table affected by precedence rules. So, in our example, all the different studies that a student completes.
+* field_position: it represents the order (starting by 0) in the precedence rules that LiveSankey will use to represent the different values in the horizontal axis
+
+Table 3 shows this table (studies_pos) for our example. If we add the name of this table to the attribute “display_positions_tablename” (see Figure 11 with the new data_model.json), LiveSankey would now draw the Sankey diagram shown in Figure 12. It can be observed that this new diagram is much more clear than the original one shown in Figure 10.
+
+| field_value                              | field_position  |
+| ---------------------------------------- | --------------- |
+| _No Register (Pre-University studies)    | 0               | 
+| Higher Studies in Drama Arts             | 3               | 
+| Intermediate Studies in Art and Design   | 1               |
+
+
+
+
 
 
