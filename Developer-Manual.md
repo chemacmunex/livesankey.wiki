@@ -59,3 +59,28 @@ With respect to the server process (see Figure 2.b), when the server receives th
 1. 1. 2.3 filter_nodes_n_links(nodes_pos_dic, links_matrix, key_limit): it deletes the nodes and links that are below the minimum limit of instances indicated by the key_limit parameter.
 1. 1. 2.4 update_nodes_n_links(nodes_pos_dic, nodes_filtered, links_filtered): it updates the index of each node and each link related to it, deleting the possible gaps produced by the execution of the previous sub function (filter_nodes_n_links(nodes_pos_dic, links_matrix, key_limit)).
 
+![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/Process2.png?raw=true)
+
+# Annex I: JSON response format
+
+The format of the response in JSON from the server is the next:
+
+`{`
+    `"nodes": [`
+	        `{`
+            `"key": string, `
+	            `"name": string, `
+	            `"position": number, `
+	            `"group": string`
+	        `}`
+    `],`
+    `"links": [`
+        `{`
+            `"source": number, `
+            `"target": number, `
+            `"value": number,`
+            `"group": string`
+        `}`
+    `]`
+`}`
+
