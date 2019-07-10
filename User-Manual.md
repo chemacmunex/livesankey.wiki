@@ -10,3 +10,57 @@ The Home Screen of LiveSankey is where the user can configure and generate the S
 
 ![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/HomeScreen.png?raw=true)
 
+This screen is composed of five sections as shown in Figure 1 with each section numbered:
+
+## Data levels
+
+This section allows users to select the data that will be shown in the diagram. The data levels offered by LiveSankey will be the different fields from the data model loaded during the initialization process.
+Some considerations about this section:
+It is necessary, at least, to select two data levels.
+There is no upper limit. However, the selection of five or more levels could increase the complexity and complicate the comprehension of the diagram.
+
+## Visualization order
+
+This section shows the flow order of the selected data levels that will be applied in the Sankey diagram. By default, this flow order corresponds to the order of the data levels that were selected. A user can change this default order by selecting a data level and using the up-arrow and the down-arrow on the left.
+
+## Visualization settings
+
+This section allows changing the granularity of the diagram by indicating the minimum number of instances with the same value required to show a link. It should be noted that a node will not be shown if it has neither an input link nor an output link. Thus, the higher this value, the lower the granularity of the diagram.
+
+## “Generate diagram” and “Reset” buttons
+
+The “Generate diagram” button allows loading the Diagram Screen that will contain the Sankey diagram with the selected configuration (more details about this screen in next section). If the user changes the Data Levels, the Visualization Order and/or the Visualization Settings once the Sankey diagram has been generated, it is necessary to click on this button again to see the new Sankey diagram with the new configuration.
+The “Reset” button allows removing completely the current configuration that would be used to generate the Sankey diagram. 
+
+## “Data Selection” button
+This button allows users to hide or show the Home Screen.
+
+# Diagram Screen
+
+The Diagram Screen of LiveSankey is where the Sankey diagram is shown after its generation. As an example, Figure 2 shows the Sankey diagram generated using the configuration shown in Figure 1.
+
+![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/Diagram1.png?raw=true)
+
+The Diagram Screen provides a set of functionalities that allow to interact and enhance the Sankey diagram. These functionalities are described in the next subsections.
+
+## Filters
+
+This functionality allows users to highlight a node of a data level and the links related to it as well as decrease the intensity of the colours of the rest of the nodes of the same data level (and their links).
+To apply this functionality the user should do a double-click on the node.
+Some considerations about this functionality:
+* There is no limit in the number of filters that can be applied. 
+* However, if the user select two nodes belonging to the same data level, the result would be that the intensity of the colours of the whole diagram is attenuated.
+
+Figure 3 shows the result of applying the filters “Women” and “Permanent” to the same Sankey diagram displayed in Figure 2. It can be observed how these nodes, and the links related to them, appear highlighted while the rest of the nodes and links appear attenuated. Besides, Figure 3 also shows how the filters that are being currently applied appear on the top left part of the diagram.
+
+![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/Diagram2.png?raw=true)
+
+Once one or more filters have been applied, the user has 3 different ways of removing them. First of all, the user could remove all the filters at once by clicking on the “Remove Filters” button located on the top right part of the Diagram. 
+However, if the user does not want to remove all the applied filters, it is possible to remove the filters one by one either doing a double-click again on the node or simply clicking on the button with the name of the node that appears in the Applied Filters section on the top left part of the diagram. 
+
+Figure 4 shows the result of removing only the filter “Permanent” of the Sankey Diagram shown in Figure 3.  It can be observed how the node “Women” and all the links related to it appear highlighted while the node “Men” and all the links related to it are attenuated. 
+
+![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/Diagram4.png?raw=true)
+
+
+
