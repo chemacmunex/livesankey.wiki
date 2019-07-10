@@ -65,22 +65,23 @@ With respect to the server process (see Figure 2.b), when the server receives th
 
 The format of the response in JSON from the server is the next:
 
-`{`
-   `"nodes": [`
-	        `{`
-            `"key": string, `
-	            `"name": string, `
-	            `"position": number, `
-	            `"group": string`
-	        `}`
-    `],`
-    `"links": [`
-        `{`
-            `"source": number, `
-            `"target": number, `
-            `"value": number,`
-            `"group": string`
-        `}`
-    `]`
-`}`
+	{
+    "nodes": [
+	        {
+            "key": string, 
+	            "name": string, 
+	            "position": number, 
+	            "group": string
+	        }
+    ],
+    "links": [
+        {
+            "source": number, 
+            "target": number, 
+            "value": number,
+            "group": string
+        }
+    ]
+}
+
 
