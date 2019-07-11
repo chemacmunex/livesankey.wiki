@@ -4,6 +4,8 @@ The application is built by using a 3-layer architecture that is represented in 
 
 ![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/Architecture.png?raw=true)
 
+Figure 1. Architecture Diagram
+
 Next, the main components that are involved in the architecture are described:
 * The Data layer is based on the following assumptions:
   * The data is stored in a PostgreSQL database hosted in the server.
