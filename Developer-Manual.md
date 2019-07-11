@@ -244,4 +244,4 @@ Next table shows this table (studies_pos) for our example. If we add the name of
 
 |![Figure 12](https://github.com/chemacmunex/livesankey/blob/master/docs/images/DevDiagram6.png?raw=true)| 
 |:--:| 
-| *Figure 12. data_model.json for the example about students and their studies with a table specified in display_positions_tablename* |
+| *Figure 12.  Sankey diagram specifying the table “studies_pos” in the display_positions_tablename attribute* |
