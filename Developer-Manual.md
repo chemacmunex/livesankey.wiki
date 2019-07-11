@@ -2,9 +2,9 @@
 
 The application is built by using a 3-layer architecture that is represented in Figure 1:
 
-![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/Architecture.png?raw=true)
-
-Figure 1. Architecture Diagram
+| ![Figure 1](https://github.com/chemacmunex/livesankey/blob/master/docs/images/Architecture.png?raw=true)| 
+|:--:| 
+| *Figure 1. Architecture Diagram* |
 
 Next, the main components that are involved in the architecture are described:
 * The Data layer is based on the following assumptions:
@@ -43,7 +43,9 @@ This section describes the process of generation of the LiveSankey diagram (the 
 
 This process begins at the client side when the users select the different data (select_columns) to visualize at the Home Screen of the LiveSankey application and click on the Generate Diagram button (see LiveSankey - User Manual for more information about these steps) that produces the invocation of the function load_sankey() in sankey_filter.js.
 
-![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/Process1.png?raw=true)
+![Figure 2.a](https://github.com/chemacmunex/livesankey/blob/master/docs/images/Process1.png?raw=true)| 
+|:--:| 
+| *Figure 2.a. Sequence Diagram - Client part* |
 
 Then, a HTTP.POST request is sent to the server process containing the selected data (columns_selected), the selected minimum number of instances with the same value required to show a link (key_limit) and a parameter called nodes_filtered. This last parameter is the one that indicates if the users want to use filters, that is, if they want to highlight one or more nodes. Since this filtering functionality is only available once a diagram is generated, this parameter is sent with a NULL value in this initial diagram generation request. So, nodes_filtered will just contain a value different from NULL when the user has already received the Sankey diagram and then chooses nodes to filter, starting then the optional sequence (shown in the bottom part of Figure 2.a).
 
@@ -61,7 +63,9 @@ With respect to the server process (see Figure 2.b), when the server receives th
    1. 2.3 filter_nodes_n_links(nodes_pos_dic, links_matrix, key_limit): it deletes the nodes and links that are below the minimum limit of instances indicated by the key_limit parameter.
    1. 2.4 update_nodes_n_links(nodes_pos_dic, nodes_filtered, links_filtered): it updates the index of each node and each link related to it, deleting the possible gaps produced by the execution of the previous sub function (filter_nodes_n_links(nodes_pos_dic, links_matrix, key_limit)).
 
-![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/Process2.png?raw=true)
+|![Figure 2.b](https://github.com/chemacmunex/livesankey/blob/master/docs/images/Process2.png?raw=true)| 
+|:--:| 
+| *Figure 2.b. Sequence Diagram - Server part* |
 
 # Annex I: JSON response format
 
@@ -101,9 +105,13 @@ Where:
 
 Figure 3 shows an example of a JSON response format and Figure 4 shows the Sankey diagram generated using such a response. 
 
-![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/SampleJSON1.png?raw=true)
+|![Figure 3](https://github.com/chemacmunex/livesankey/blob/master/docs/images/SampleJSON1.png?raw=true)| 
+|:--:| 
+| *Figure 3. Sample JSON response format* |
 
-![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/DevDiagram1.png?raw=true)
+|![Figure 4](https://github.com/chemacmunex/livesankey/blob/master/docs/images/DevDiagram1.png?raw=true)| 
+|:--:| 
+| *Figure 4. Sample Sankey diagram generated with the JSON response of Figure 3* |
 
 # Annex II: changes applied to the NetworkD3 library
 
@@ -121,7 +129,9 @@ The overlapped nodes are located in a way that only one can be seen. If the user
 
 Figure 5 shows the same Sankey diagram shown in Figure 4 but filtered by “Women” and “Temporary” nodes.
 
-![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/DevDiagram2.png?raw=true)
+|![Figure 5](https://github.com/chemacmunex/livesankey/blob/master/docs/images/DevDiagram2.png?raw=true)| 
+|:--:| 
+| *Figure 5. Sankey diagram shown in Figure 4 filtered using “Women” and “Temporary” nodes* |
 
 ## Zoom
 
@@ -131,7 +141,9 @@ Concretely, this functionality is added to the sankeyNetwork file to allow zoomi
 
 Figure 6 shows the same Sankey diagram shown in Figure 4 but with a zoom in applied around the top right corner.
 
-![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/DevDiagram3.png?raw=true)
+|![Figure 6](https://github.com/chemacmunex/livesankey/blob/master/docs/images/DevDiagram3.png?raw=true)| 
+|:--:| 
+| *Figure 6. Sankey diagram shown in Figure 4 with zoom in applied around the top right corner* |
 
 ## Drag & Drop
 
@@ -140,7 +152,9 @@ Concretely, this functionality is added to the sankeyNetwork file. To do this, t
 
 Figure 7 shows the same Sankey diagram shown in Figure 6 but moved to the bottom left corner. 
 
-![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/DevDiagram4.png?raw=true)
+|![Figure 7](https://github.com/chemacmunex/livesankey/blob/master/docs/images/DevDiagram4.png?raw=true)| 
+|:--:| 
+| *Figure 7. Sankey diagram shown in Figure 6 but moved to the bottom left corner* |
 
 ## Limits of the diagram
 
@@ -150,7 +164,7 @@ The previous modifications also includes some restrictions in order to protect t
 
 # Annex III: how the data_model.json works
 
-The data_model.json file is read by the server during the application startup and it should contain the data model that LiveSankey has to draw. Note that thanks to this file, LiveSankey tool is generic so that it is able to generate the diagram independently of the input data. So, a well-formed data_model.json file is key to ensure that LiveSankey works properly. Obviously, the generation of this file depends on the particular application case so that the generation of this file is not covered here. However, this annex explains the structure that this file should follow. In addition, for the sake of understandability, a simple example is used. This example assumes that we have a database storing a group of students (see Table 1)  and the studies they have completed (see Table 2). 
+The data_model.json file is read by the server during the application startup and it should contain the data model that LiveSankey has to draw. Note that thanks to this file, LiveSankey tool is generic so that it is able to generate the diagram independently of the input data. So, a well-formed data_model.json file is key to ensure that LiveSankey works properly. Obviously, the generation of this file depends on the particular application case so that the generation of this file is not covered here. However, this annex explains the structure that this file should follow. In addition, for the sake of understandability, a simple example is used. This example assumes that we have a database storing a group of students and the studies they have completed (see next tables). 
 
 | student_id    | gender        | city_of_family_home  |
 | ------------- | ------------- |----------------------
@@ -165,7 +179,9 @@ The data_model.json file is read by the server during the application startup an
 
 The structure that must follow the data_model.json file is shown in Figure 8.
 
-![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/SampleJSON2.png?raw=true)
+|![Figure 8](https://github.com/chemacmunex/livesankey/blob/master/docs/images/SampleJSON2.png?raw=true)| 
+|:--:| 
+| *Figure 8.  data_model.json structure* |
 
 It can be seen that the file is divided into two main items, “monovalued” and “multivalued”. 
 
@@ -190,19 +206,23 @@ These attributes are exclusive to multivalued:
 
 Figure 9 shows the data_model.json file of our example.
 
-![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/SampleJSON3.png?raw=true)
+|![Figure 9](https://github.com/chemacmunex/livesankey/blob/master/docs/images/SampleJSON3.png?raw=true)| 
+|:--:| 
+| *Figure 9. data_model.json for the example about students and their studies* |
 
 ## About the optional attribute “display_positions_tablename attribute”
 
 If we use the data_model.json shown in Figure 9, the Sankey diagram that is generated is shown in Figure 10. It can be observed in this example how the diagram is not as clear as would be desirable. Probably, before seeing the diagram, many people could think that, since some studies must be finished before completing another ones, the Sankey diagram would be able to take this into account. In the current state of our example, this is not implemented by default. 
 
-![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/DevDiagram5.png?raw=true)
+|![Figure 10](https://github.com/chemacmunex/livesankey/blob/master/docs/images/DevDiagram5.png?raw=true)| 
+|:--:| 
+| *Figure 10. Sankey diagram without specifying a value in the display_positions_tablename attribute* |
 
 However, we have added a feature to LiveSankey that allows improving the Sankey Diagrams when we have this kind of precedence rules with some possible values of the same column of our data model. To use this feature we need an extra table (whose name is the one that should be included in the optional attribute “display_positions_tablename” ) that should have two columns:
 * field_value: it should contain each possible value of the column of the table affected by precedence rules. So, in our example, all the different studies that a student completes.
 * field_position: it represents the order (starting by 0) in the precedence rules that LiveSankey will use to represent the different values in the horizontal axis
 
-Table 3 shows this table (studies_pos) for our example. If we add the name of this table to the attribute “display_positions_tablename” (see Figure 11 with the new data_model.json), LiveSankey would now draw the Sankey diagram shown in Figure 12. It can be observed that this new diagram is much more clear than the original one shown in Figure 10.
+Next table shows this table (studies_pos) for our example. If we add the name of this table to the attribute “display_positions_tablename” (see Figure 11 with the new data_model.json), LiveSankey would now draw the Sankey diagram shown in Figure 12. It can be observed that this new diagram is much more clear than the original one shown in Figure 10.
 
 | field_value                                                  | field_position  |
 | ------------------------------------------------------------ | --------------- |
@@ -218,8 +238,10 @@ Table 3 shows this table (studies_pos) for our example. If we add the name of th
 | Intermediate Level Vocational Education and Training cycles  | 0               | 
 | Higher Level Vocational Education and Training cycles        | 3               | 
 
-![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/SampleJSON4.png?raw=true)
+|![Figure 11](https://github.com/chemacmunex/livesankey/blob/master/docs/images/SampleJSON4.png?raw=true)| 
+|:--:| 
+| *Figure 11. data_model.json for the example about students and their studies with a table specified in display_positions_tablename* |
 
-![](https://github.com/chemacmunex/livesankey/blob/master/docs/images/DevDiagram6.png?raw=true)
-
-
+|![Figure 12](https://github.com/chemacmunex/livesankey/blob/master/docs/images/DevDiagram6.png?raw=true)| 
+|:--:| 
+| *Figure 12. data_model.json for the example about students and their studies with a table specified in display_positions_tablename* |
