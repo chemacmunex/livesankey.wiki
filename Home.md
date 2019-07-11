@@ -1,1 +1,7 @@
-Welcome to the livesankey wiki!
+A Sankey diagram is a Visualization technique widely applied for making decisions in Business Intelligence that allows graphically tracing meaningful relationships in large volumes of data. However, this type of diagram is usually static so it must be continuously and manually rebuilt on top of massive multivariable environments whenever decision makers need to evaluate different options. 
+
+We provide LiveSankey, a software to automatically generate dynamic Sankey diagrams. It also allows filtering by multiple conditions over the data used and the corresponding diagram can be dynamically rebuilt.
+
+Next, the links to the User Manual and Developer Manual may be found:
+* User Manual
+* Developer Manual
