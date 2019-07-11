@@ -88,7 +88,7 @@ The format of the response in JSON from the server is the next:
             "group": string
         }
     ]
-   }
+    }
 
 Where:
 * nodes is an array of elements composed of:
