@@ -3,5 +3,5 @@ A Sankey diagram is a Visualization technique widely applied for making decision
 We provide LiveSankey, a software to automatically generate dynamic Sankey diagrams. It also allows filtering by multiple conditions over the data used and the corresponding diagram can be dynamically rebuilt.
 
 Next, the links to the User Manual and Developer Manual may be found:
-* User Manual
+* [User Manual](https://github.com/chemacmunex/livesankey/wiki/User-Manual)
 * Developer Manual
