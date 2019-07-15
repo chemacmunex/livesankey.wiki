@@ -5,3 +5,6 @@ We provide LiveSankey, a software to automatically generate dynamic Sankey diagr
 Next, the links to the Developer Manual and User Manual may be found:
 * [Developer Manual](https://github.com/chemacmunex/livesankey/wiki/Developer-Manual)
 * [User Manual](https://github.com/chemacmunex/livesankey/wiki/User-Manual)
+
+[![LiveSankey Demo](http://img.youtube.com/vi/PV3B-c0Fg9E/0.jpg)]
+(http://www.youtube.com/watch?v=https://youtu.be/PV3B-c0Fg9E "LiveSankey Demo")
